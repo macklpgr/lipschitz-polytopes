@@ -1,0 +1,30 @@
+n=2 graphs=1 least=3 sum=3 thm1=0 independent=1 thm2=1 thm3=1 any=1
+n=3 graphs=2 least=9 sum=22 thm1=0 independent=2 thm2=2 thm3=2 any=2
+n=4 graphs=6 least=27 sum=214 thm1=0 independent=6 thm2=6 thm3=6 any=6
+n=5 graphs=21 least=81 sum=2725 thm1=1 independent=20 thm2=20 thm3=20 any=20
+n=6 graphs=112 least=243 sum=52108 thm1=2 independent=102 thm2=104 thm3=104 any=106
+n=7 graphs=853 least=729 sum=1513269 thm1=10 independent=721 thm2=749 thm3=747 any=778
+  n=7: a vertex adjacent to all others or no even cycle: 199. Among the other graphs 585 satisfy one of the criteria.
+  Theorem 2 but not 3: 31, Theorem 3 but not 2: 29
+n=2 graphs=1 least=3 sum=3 thm1=0 independent=1 thm2=1 thm3=1 any=1
+n=3 graphs=2 least=9 sum=22 thm1=0 independent=2 thm2=2 thm3=2 any=2
+n=4 graphs=6 least=27 sum=214 thm1=0 independent=6 thm2=6 thm3=6 any=6
+n=5 graphs=21 least=81 sum=2725 thm1=1 independent=20 thm2=20 thm3=20 any=20
+  not covered by any criterion: 01 02 03 12 14 25 34 35 45 (543 faces, e=5)
+  not covered by any criterion: 01 02 13 24 25 34 35 45 (583 faces, e=3)
+  not covered by any criterion: 01 02 13 24 35 45 (303 faces, e=4)
+  not covered by any criterion: 01 02 14 25 34 35 45 (507 faces, e=3)
+  not covered by any criterion: 01 04 15 24 25 34 35 (447 faces, e=2)
+n=6 graphs=112 least=243 sum=52108 thm1=2 independent=102 thm2=104 thm3=104 any=106
+  n=2: constructions run for 2 roots and 2 ordered pairs; e=0 for 1 graphs, all tight cycles alternate for 1, some criterion for 1
+  n=3: constructions run for 6 roots and 12 ordered pairs; e=0 for 2 graphs, all tight cycles alternate for 2, some criterion for 2
+  n=4: constructions run for 22 roots and 62 ordered pairs; e=0 for 4 graphs, all tight cycles alternate for 4, some criterion for 6
+  n=5: constructions run for 79 roots and 302 ordered pairs; e=0 for 10 graphs, all tight cycles alternate for 10, some criterion for 21
+  n=6: constructions run for 384 roots and 1716 ordered pairs; e=0 for 23 graphs, all tight cycles alternate for 23, some criterion for 107
+control: ignoring edges outside N[o] breaks the construction for 130 of 130 roots
+control: ignoring edges between A and D breaks the construction for 363 of 363 pairs
+four-cycle: 27 faces, delta=2, e=2, bound 15, polar has 6 facets
+edge lengths: 286 cases, 140 without redundant edges, e=0 in 113, alternating 104, e<delta in 0
+matrices with three nonzero entries per row: 40 cases, up to 11 words with a matching row at every nonzero position
+random graphs with 7 or 8 vertices: 162 for Theorem 2, 150 for Theorem 3
+complement of the nine-cycle: 510 vertices, 41233 faces, 14107 good words, 3^8 = 6561

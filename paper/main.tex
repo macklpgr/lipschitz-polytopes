@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor,tikz}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Faces of graph Lipschitz polytopes},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Kalai's 3^d conjecture for polytopes that come from graphs},
+ pdfkeywords={centrally symmetric polytope, face numbers, Lipschitz polytope, symmetric edge polytope},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Faces of graph Lipschitz polytopes}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\dto}[1]{\href{https://doi.org/#1}{doi #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexa}[1]{\href{https://hexagonmath.org/#1}{hexagon:#1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{charcoal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.3ex minus -.2ex}{.7ex plus .1ex}{\normalfont\normalsize\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.05}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Faces of graph Lipschitz polytopes\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+Fix a root in a connected graph $G$ with $n$ vertices. The real functions on the vertices that vanish at the root and change by at most one along each edge form a centrally symmetric polytope of dimension $n-1$, the polar of the symmetric edge polytope of $G$. Kalai's $3^d$ conjecture says that it has at least $3^{n-1}$ nonempty faces. We prove this if $\sum_v(2/3)^{\deg v}\le1$, in particular if every degree is at least $\log_{3/2}n$. We also prove it if the vertices that are neither the root nor adjacent to it form an independent set, and more generally if in each connected component of the graph on these vertices all vertices have the same neighbours outside the component. A third theorem has two distinguished vertices in place of the root. The proofs write down functions whose sets of tight edges are different. A last section treats polytopes whose vertices lie on the lines spanned by the columns of a totally unimodular matrix, and gives a sufficient condition in terms of the ranks of a matrix of signed circuits. The conjecture stays open, also for the polytopes of arbitrary graphs. Lean checks the first criterion.
+\par\endgroup
+
+\section{Results}\label{s:results}
+Let $G$ be a finite connected simple graph with vertex set $V$, $|V|=n\ge2$, and edge set $E$. Fix a vertex $o$, the \emph{root}. The \emph{Lipschitz polytope} of $G$ is
+\[
+   L(G)=\{x\in\R^V:\ x_o=0,\ |x_i-x_j|\le1\ \text{ for all } ij\in E\}.
+\]
+It is bounded, since a path from $o$ bounds every coordinate, and $0$ satisfies all inequalities strictly. So it is a centrally symmetric polytope of dimension $n-1$. Another root gives a linearly isomorphic polytope, by subtracting a constant from $x$.
+
+For a polytope $P$ let $N(P)$ be the number of its nonempty faces, including $P$. Kalai \cite{kalai} conjectured in 1989 that $N(P)\ge3^d$ for every centrally symmetric $d$-polytope $P$. For $L(G)$ this is the inequality
+\begin{equation}\label{e:kalai}
+                         N(L(G))\ \ge\ 3^{n-1}.
+\end{equation}
+We prove it for three classes of graphs. We do not prove it for all graphs, and the conjecture for all centrally symmetric polytopes is open for $d\ge6$.
+
+\begin{theorem}\label{t:dense}
+For every connected graph $G$ with $n\ge2$ vertices
+\[
+   N(L(G))\ \ge\ 3^n\Bigl(1-\frac23\sum_{v\in V}\Bigl(\frac23\Bigr)^{\deg v}\Bigr).
+\]
+So \eqref{e:kalai} holds if $\sum_v(2/3)^{\deg v}\le1$, and in particular if every vertex has degree at least $\log_{3/2}n$.
+\end{theorem}
+
+Let $N(o)$ be the set of neighbours of $o$. For a set $C$ of vertices, a neighbour \emph{outside} $C$ is a vertex that is not in $C$ and is adjacent to an element of $C$.
+
+\begin{theorem}\label{t:root}
+Let $o$ be a vertex of the connected graph $G$ and let $Z=V\setminus(N(o)\cup\{o\})$. Suppose that in each connected component $C$ of the induced graph $G[Z]$ all vertices have the same neighbours outside $C$. Then \eqref{e:kalai} holds. In particular it holds if $Z$ is independent.
+\end{theorem}
+
+There is no condition on the edges between the neighbours of $o$. The set $Z$ is independent exactly if the neighbours of $o$ form a vertex cover of $G-o$. Examples are the complete multipartite graphs, and the connected bipartite graphs in which some vertex is adjacent to all vertices of the other part.
+
+\begin{theorem}\label{t:pair}
+Let $o\ne v$ be vertices of the connected graph $G$. Among the other vertices let $A$ be the set of those adjacent to $o$ and not to $v$, $D$ the set of those adjacent to $v$ and not to $o$, $B$ the set of those adjacent to both, and $Y$ the set of those adjacent to neither. Suppose that no edge joins $A$ and $D$, and that in each connected component $C$ of $G[Y]$ all vertices have the same neighbours outside $C$ and these neighbours all lie in $A$, or all in $B$, or all in $D$. Then \eqref{e:kalai} holds.
+\end{theorem}
+
+The vertices $o$ and $v$ may be adjacent or not. All edges inside $A$, $B$ and $D$ are allowed, and so are all edges from $B$ to $A$ and $D$. If $Y=\varnothing$, the hypothesis says that every vertex is adjacent to $o$ or $v$, or is one of them, and that no edge joins $A$ and $D$. Figure~\ref{f:pair} shows the situation.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.92,every node/.style={font=\small},
+  box/.style={draw=charcoal,rounded corners=3pt,minimum width=17mm,minimum height=9mm,line width=.6pt},
+  sat/.style={draw=slate,rounded corners=3pt,minimum width=17mm,minimum height=8mm,densely dashed,line width=.6pt},
+  v/.style={circle,fill=charcoal,inner sep=1.7pt}]
+ \node[v,label=left:$o$] (o) at (0,0) {};
+ \node[v,label=right:$v$] (w) at (10,0) {};
+ \node[box] (A) at (2.2,1.55) {$A$};
+ \node[box] (B) at (5,0) {$B$};
+ \node[box] (D) at (7.8,1.55) {$D$};
+ \node[sat] (YA) at (2.2,3.2) {in $Y$};
+ \node[sat] (YB) at (5,-1.65) {in $Y$};
+ \node[sat] (YD) at (7.8,3.2) {in $Y$};
+ \draw[line width=.8pt] (o)--(A) (o)--(B) (w)--(B) (w)--(D);
+ \draw[line width=.8pt] (A)--(YA) (B)--(YB) (D)--(YD);
+ \draw[line width=.8pt] (A.south east)--(B.north west) (D.south west)--(B.north east);
+ \draw[loosely dotted,line width=1pt] (A)--node[above]{no edges}(D);
+ \draw[line width=.8pt] (o) .. controls (1.6,-3.6) and (8.4,-3.6) .. node[below]{edge allowed}(w);
+\end{tikzpicture}
+\caption{The graphs of Theorem~\ref{t:pair}. The graphs inside the boxes are arbitrary. In each component of $G[Y]$ all vertices have the same neighbours in one of the sets $A$, $B$, $D$.}\label{f:pair}
+\end{figure}
+
+\subsection*{Earlier results}
+The polar of $L(G)$, in the space of vectors with coordinate sum zero as the dual of $\{x_o=0\}$, is the \emph{symmetric edge polytope} $\conv\{\pm(e_i-e_j):ij\in E\}$. Polarity reverses the inclusions between faces, and $N$ has the same value for both polytopes. So \eqref{e:kalai} is also Kalai's bound for symmetric edge polytopes. Their faces correspond to subgraphs with tight edges, as in Section~\ref{s:tight}. The facets were described by Higashitani, Jochemko and Micha\l ek \cite{hjm} and by Chen, Davis and Korchevskaia \cite{cdk}. Mori, Mori and Ohsugi \cite[Theorem~1.1]{mmo} recently proved the sharp lower bound $2^{\lfloor n/2\rfloor}+2^{\lceil n/2\rceil}-2$ for the number of facets, that is, of vertices of $L(G)$. We count faces of all dimensions together. With edge lengths in place of the bound $1$, $L(G)$ is the Lipschitz polytope of a finite metric space. Gordon and Petrov \cite{gp} computed its face numbers for generic metrics, and Delucchi and Hoessly \cite{dh} for tree-like metrics.
+
+In several cases \eqref{e:kalai} was known. If some vertex $o$ is adjacent to all others, then every point of $L(G)$ has coordinates in $[-1,1]$, and moving coordinates towards zero keeps all inequalities. So $L(G)$ is locally anti-blocking, and \eqref{e:kalai} is a case of a theorem of Sanyal and Winter \cite{sw}. If $G$ has no cycle of even length, then the symmetric edge polytope is simplicial, because the tight edges of a point never contain a cycle, and \eqref{e:kalai} follows from Stanley's theorem \cite{stanley}. Kalai's conjecture is known for $d\le4$ \cite{swz}, and proofs for $d=5$ were given recently \cite{kitamura,dlf}. Another class of polytopes that come from graphs, the Hansen polytopes, is treated in \cite{hansen}.
+
+By a computer count, \eqref{e:kalai} holds for all connected graphs with at most seven vertices. There are $853$ connected graphs with seven vertices, up to isomorphism. Of these, $199$ have a vertex adjacent to all others or no cycle of even length, and $585$ of the other $654$ satisfy the hypotheses of at least one of Theorems~\ref{t:dense}, \ref{t:root} and~\ref{t:pair}. None of the three theorems contains another one. The complement of a cycle of length nine satisfies the first hypothesis and neither of the other two, for any choice of $o$ and $v$.
+
+\subsection*{A criterion from signed circuits}
+Section~\ref{s:circuits} has a different method, which applies to other centrally symmetric polytopes and also gives information on the shape of the faces. Theorem~\ref{t:matrix} concerns polytopes with vertices $\pm u_i/\lambda_i$, where the $u_i$ are the columns of a totally unimodular matrix. A matrix $D$ records the signed circuits that lie in faces. If its rank does not drop modulo two, then Kalai's bound holds. For graphs with edge lengths the condition holds if all cycles of tight edges alternate (Corollary~\ref{c:alt}). This extends the method of \cite{sections} from simplicial complexes to polytopes with arbitrary faces.
+
+\section{Tight arcs}\label{s:tight}
+We allow positive edge lengths $\ell_{ij}$ and write
+\[
+   L(G,\ell)=\{x\in\R^V:\ x_o=0,\ |x_i-x_j|\le\ell_{ij}\ \text{ for all } ij\in E\}.
+\]
+This is again a centrally symmetric polytope of dimension $n-1$. For a point $x$ of it let $T(x)$ be the set of all \emph{arcs} $i\to j$ with $ij\in E$ and $x_i-x_j=\ell_{ij}$. An arc points from the larger value to the smaller one. Let $F(x)$ be the \emph{carrier} of $x$, the unique face that contains $x$ in its relative interior. As for every polytope given by inequalities,
+\[
+   F(x)=\{y\in L(G,\ell):T(y)\supseteq T(x)\},
+\]
+and a point $y$ is in the relative interior of $F(x)$ if and only if $T(y)=T(x)$. So $N(L(G,\ell))$ is the number of different sets $T(x)$. To prove \eqref{e:kalai} we find $3^{n-1}$ feasible points with different sets of arcs.
+
+\section{Many neighbours}\label{s:dense}
+\begin{theorem}\label{t:weighted}
+Let $a_i=\min_{j\sim i}\ell_{ij}$ and let $k_i$ be the number of neighbours $j$ of $i$ with $\ell_{ij}<a_i+a_j/2$. Then
+\[
+   N(L(G,\ell))\ \ge\ 3^n\Bigl(1-\frac23\sum_{i\in V}\Bigl(\frac23\Bigr)^{k_i}\Bigr).
+\]
+\end{theorem}
+For unit lengths $a_i=1$ and $k_i=\deg i$, so this contains Theorem~\ref{t:dense}. If all degrees are at least $\log_{3/2}n$, then the sum in Theorem~\ref{t:dense} is at most $n\cdot\frac1n=1$.
+
+\begin{proof}
+Choose labels $s_i\in\{-1,0,1\}$ for $i\in V$, uniformly and independently. Call the word $s$ \emph{good} if every $i$ with $s_i\ne0$ has a neighbour $j$ with $\ell_{ij}<a_i+a_j/2$ and $s_j=-s_i$. The probability that $i$ violates this is $\frac23(\frac23)^{k_i}$. By the union bound the number of good words is at least the right-hand side of the theorem.
+
+Let $s$ be good. Drop the condition $x_o=0$ for the moment. Consider all $x\in\R^V$ that satisfy the edge inequalities, $x_i=0$ if $s_i=0$, and
+\[
+         a_i/2\ \le\ s_ix_i\ \le\ a_i\qquad\text{if }s_i\ne0 .
+\]
+They form a compact set. It contains the point with $x_i=s_ia_i/2$, since $\ell_{ij}\ge\max(a_i,a_j)$. In all its points $s_ix_i<a_i$ if $s_i\neq0$: for a neighbour $j$ as in the definition of a good word, $s_ix_i=a_i$ would give $|x_i-x_j|\ge a_i+a_j/2>\ell_{ij}$.
+
+Take a point of this set where $\sum_is_ix_i$ is largest. Let $s_i\ne0$. Since $x_i$ cannot be moved away from zero, there is a neighbour $j$ with $s_i(x_i-x_j)=\ell_{ij}$. Conversely let $ij$ be any edge with $|x_i-x_j|=\ell_{ij}$. Since $|x_i|<a_i\le\ell_{ij}$ and $|x_j|<a_j\le\ell_{ij}$, the numbers $x_i$ and $x_j$ are not zero and have opposite signs. So the vertices with label $1$ are exactly those where an arc of $T(x)$ starts, and the vertices with label $-1$ are those where an arc ends. Subtracting $x_o$ from all coordinates gives a point of $L(G,\ell)$ with the same arcs. Hence different good words give different faces.
+\end{proof}
+
+For unit lengths one can take $x_i=s_i/2$ and needs no maximum, since every nonzero position already has a tight edge. Lean checks this case; see Section~\ref{s:checks}.
+
+The proof works for matrices with more than two nonzero entries in a row. Let $M$ be a real matrix with $n$ columns and rank $d\ge1$, and let $P=\{x\in\R^n:|(Mx)_j|\le1\text{ for all }j\}/\ker M$. This is a centrally symmetric $d$-polytope.
+
+\begin{proposition}\label{p:rows}
+Suppose that each row of $M$ has at most $r\ge2$ nonzero entries. Let $a_1,\dots,a_n>0$ be such that $b_{ji}:=a_i|M_{ji}|\le1/(r-1)$ for all $j,i$. For each column $i$ choose $k_i\geq0$ rows $j$ with $M_{ji}\ne0$ and
+\begin{equation}\label{e:row}
+               b_{ji}+\Bigl(1-\frac1r\Bigr)\sum_{h\ne i}b_{jh}>1,
+\end{equation}
+whose supports are pairwise disjoint after removal of $i$. Then
+\[
+   N(P)\ \ge\ 3^n\Bigl(1-\frac23\sum_{i=1}^n\bigl(1-3^{1-r}\bigr)^{k_i}\Bigr).
+\]
+\end{proposition}
+If the expression in large parentheses is at least $3^{d-n}$, this is Kalai's bound for $P$. Theorem~\ref{t:weighted} is the case $r=2$, where the rows are $(e_i-e_j)/\ell_{ij}$ and $d=n-1$.
+
+\begin{proof}
+A chosen row has exactly $r$ nonzero entries. Indeed, with at most $r-1$ of them the left-hand side of \eqref{e:row} is at most $\frac1{r-1}\bigl(1+\frac{(r-1)(r-2)}r\bigr)=1-\frac{r-2}{r(r-1)}\le1$. Choose random labels $s\in\{-1,0,1\}^n$ as before. A row \emph{matches} $s$ if the numbers $s_hM_{jh}$, for $h$ in its support, are all positive or all negative. Given $s_i\ne0$, a chosen row for $i$ matches with probability $3^{1-r}$, and the $k_i$ events are independent because the supports meet only in $i$. So the right-hand side is a lower bound for the number of words such that every $i$ with $s_i\ne0$ has a matching row among those chosen for it.
+
+For such a word consider all $x$ with $|Mx|\le1$, $x_i=0$ if $s_i=0$, and $(1-\frac1r)a_i\le s_ix_i\le a_i$ if $s_i\ne0$. The point $x_i=(1-\frac1r)s_ia_i$ is one of them, because $r(1-\frac1r)\frac1{r-1}=1$. By \eqref{e:row} for a matching row, $s_ix_i<a_i$ whenever $s_i\neq0$. At a maximum of $\sum_is_ix_i$ every $i$ with $s_i\ne0$ is in the support of a row $j$ with $|(Mx)_j|=1$. In any such row each summand $M_{jh}x_h$ has absolute value less than $1/(r-1)$. So the sum can only be $\pm1$ if there are $r$ nonzero summands and all have the sign of $(Mx)_j$. Hence the equations $(Mx)_j=\pm1$ that hold at $x$ determine $s$: a label is zero if its column has no entry in such a row, and otherwise it is the sign of $(Mx)_jM_{jh}$. These equations determine the carrier of the image of $x$ in $P$ and conversely.
+\end{proof}
+
+\section{Components on intervals}\label{s:intervals}
+We now have unit lengths. The next lemma is used for Theorem~\ref{t:root} and three times for Theorem~\ref{t:pair}.
+
+Let $H$ be a graph whose vertex set is the disjoint union of $\{o\}$, $X$, $Z$ and $W$, where $o$ is adjacent to all vertices of $X$ and to no vertex of $Z$, there are no edges between $Z$ and $W$, and in each component $C$ of $H[Z]$ all vertices have the same nonempty set $B_C\subseteq X$ of neighbours in $X$. The other edges are arbitrary. Let numbers $w_j\in[0,1]$ be given for $j\in W$. We look at extensions $x$ with $x_o=0$ and $x_j=w_j$ for $j\in W$ that satisfy $|x_i-x_j|\le1$ for all edges $ij$ with at least one end in $X\cup Z$. Let $T'(x)$ be the set of arcs of $x$ on these edges.
+
+\begin{lemma}\label{l:main}
+There are $3^{|X|+|Z|}$ such extensions with pairwise different sets $T'(x)$.
+\end{lemma}
+
+\subsection*{Labels, marks and blocks}
+Choose a label $s_j\in\{-1,0,1\}$ for each $j\in X$ and a \emph{mark} upper, middle or lower for each vertex of $Z$, in all $3^{|X|+|Z|}$ ways. A component $C$ of $H[Z]$ has \emph{type} upper if it has an upper mark, type lower if it has a lower mark and no upper mark, and type middle if all its marks are middle.
+
+If $C$ has type upper, let $M_C\subseteq B_C$ be the set where $s$ is smallest on $B_C$. If it has type lower, let $M_C$ be the set where $s$ is largest. We will construct values $x_j$, $j\in X$, that are constant on $M_C$, and such that $x$ on $B_C\setminus M_C$ is strictly larger than on $M_C$ for type upper, and strictly smaller for type lower.
+
+The \emph{blocks} are the classes of the finest equivalence relation on $X$ for which each set $M_C$, with $C$ of type upper or lower, is contained in a class. The labels are constant on blocks. The required strict inequalities define relations between blocks, and along each of them the label increases strictly. So they generate a strict partial order of the blocks in which chains have at most three elements. A block is \emph{isolated} if it is not comparable to any other. Every other block is exactly one of the following: minimal, with label $-1$ or $0$; maximal, with label $0$ or $1$; or internal, meaning neither, with label $0$. Two blocks are \emph{adjacent} if an edge of $H$ joins them. This has nothing to do with the order.
+
+\subsection*{Values on $X$}
+First give values to the following blocks.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+block & label & value\\\midrule
+isolated & $1$ & $1$\\
+maximal, not isolated & $0$ & $1$\\
+maximal, not isolated & $1$ & $3/4$\\
+internal & $0$ & $1/2$\\
+minimal, below a maximal block with label $0$ & $-1$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+A block or a vertex of $W$ with value $1$ is called a \emph{cap}. The remaining blocks are isolated with label $-1$ or $0$, or minimal, not isolated and not below a cap, again with label $-1$ or $0$. They get values in two steps.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item A remaining block that is adjacent to a cap gets the value $0$ if its label is $-1$, and $1/4$ if its label is $0$.
+\item For each block $Q$ that has no value yet, let $p_Q\ge0$ be the largest positive value of an adjacent block or of a vertex of $W$ adjacent to $Q$, or $0$ if there is none. It gets the value $p_Q-1$ if its label is $-1$, and $0$ if its label is $0$.
+\end{enumerate}
+Step 2 creates no positive values, so $p_Q$ is well defined. Moreover $p_Q<1$, since $Q$ is not adjacent to a cap. Let $x_j$ be the value of the block of $j\in X$.
+
+The strict inequalities hold: blocks that are minimal and not isolated have values at most $1/4$, internal blocks have the value $1/2$ and are not comparable to each other, and maximal blocks that are not isolated have value at least $3/4$. All values are in $[-1,1]$, so the edges at $o$ are satisfied. Consider an edge from $X$ to $X\cup W$. If its two values are both $\ge0$, or both $\le0$, they differ by at most $1$. Otherwise one of them is $p_Q-1<0$ and the other is positive, hence at most $p_Q$.
+
+\subsection*{Values on $Z$}
+For a component $C$ the edges to $B_C$ say that the values on $C$ are in the interval $[a,b]$ with
+\[
+         a=\max_{j\in B_C}x_j-1,\qquad b=\min_{j\in B_C}x_j+1 .
+\]
+Its length $l=b-a$ satisfies $0\le l\le2$. If $C$ has type upper or lower, then $l>0$. Indeed $l=0$ means that $B_C$ contains a vertex of value $-1$ and one of value $1$. The values on $M_C$ are the smallest ones or the largest ones on $B_C$, so the block of $M_C$ has value $-1$ or $1$, and it is comparable to the block of the other vertex. So a block with value $-1$ is below a block of value $1$. The latter is maximal and not isolated, so its label is $0$, and the former is minimal and got the value $0$ from the table. This is a contradiction.
+
+If $l\le1$, give the vertices of $C$ marked upper, middle, lower the values $b$, $(a+b)/2$, $a$. Then the edges inside $C$ are satisfied. If $l>1$, use the following rule.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(i)] Vertices marked upper get $b$.
+\item[(ii)] Other vertices adjacent to a vertex marked upper get $b-\frac12$ if they are marked middle and $b-1$ if they are marked lower.
+\item[(iii)] The other vertices marked middle get $m=(a+b)/2$.
+\item[(iv)] Each remaining vertex $z$ is marked lower and gets the maximum of $a$ and all numbers $x_y-1$, where $y$ is a vertex adjacent to $z$ with a value from (ii) or (iii).
+\end{enumerate}
+We check the edges inside $C$ for $l>1$. The values in (ii) and (iii) are in $[b-1,b)$, since $b-1\le m<b$ by $l\le2$. So the values in (iv) are in $[a,b-1)$, an interval of length less than $1$. All values are in $[a,b]$. An edge between two vertices from (ii) and (iii), or between two from (iv), is satisfied. An edge at a vertex from (i) leads to a vertex from (i) or (ii). An edge from $z$ in (iv) to $y$ in (ii) or (iii) satisfies $x_y-1\le x_z<b-1\le x_y$.
+
+\subsection*{Reading the labels and marks from the arcs}
+We show that $T'(x)$ determines all marks and labels, which proves the lemma. The graph, the set $W$ and the numbers $w_j$ are known.
+
+\emph{Marks.} Let $z\in C$. There is an arc from $z$ to $X$ if and only if $x_z=b$, and these arcs then end exactly at the elements of $B_C$ with the smallest value. There is an arc from $X$ to $z$ if and only if $x_z=a$, and then they start at the elements with the largest value. If some vertex of $C$ has both, then $l=0$ and all marks of $C$ are middle. This always happens when $l=0$. Let $l>0$. Then $x_z=b$ if and only if $z$ is marked upper, so the upper marks are known. A vertex marked lower always has an incoming arc: from $X$ if $x_z=a$, from an upper vertex in case (ii), and from $y$ in case (iv) if $x_z=x_y-1$. A vertex $z$ marked middle has no incoming arc. Such an arc cannot come from $X$ since $x_z>a$. If it came from $y\in C$, then $x_y=x_z+1\le b$. For $l\le1$ we have $x_z+1=b+1-\frac l2>b$. For $x_z=b-\frac12$ this is also impossible. For $x_z=m$ and $l>1$ we have $m+1\ge b$, with equality only if $l=2$, so $x_y=b$ and $y$ is marked upper, but $z$ is not adjacent to such a vertex. So all marks and types are known.
+
+\emph{Blocks.} If $C$ has type upper, then $M_C$ is the set of end points in $X$ of the arcs from a vertex marked upper. If $C$ has type lower, there is a vertex marked lower with value $a$, and $M_C$ is the set of starting points of the arcs from $X$ to it. This is clear for $l\le1$. For $l>1$ there are no values from (i) and (ii), so the values in (iv) are $a$ or $m-1=a+\frac l2-1\le a$, hence $a$. A vertex of value $a$ is recognized by its arcs from $X$. So the sets $M_C$ and with them the blocks and their order are known.
+
+\emph{Labels.} A block has value $1$ if and only if there are arcs from it to $o$. So the caps are known, and with them the labels of all blocks in the table: a maximal block that is not isolated has label $0$ if it is a cap and $1$ if not, an internal block has label $0$, a minimal block below a maximal one with label $0$ has label $-1$, and an isolated cap has label $1$. For a block treated in step 1 the label is $-1$ if and only if there is an arc to it from an adjacent cap. For a block $Q$ treated in step 2 the label is $-1$ if and only if there is an arc from $o$, $X$ or $W$ to it: if the value is $p_Q-1$, there is an arc from an adjacent block or vertex of value $p_Q>0$, or from $o$ if $p_Q=0$; if the value is $0$, such an arc could only come from a cap, and $Q$ is not adjacent to one. We know which blocks are treated in which step, since we know the caps. This proves Lemma~\ref{l:main}.\hfill$\square$
+
+\begin{proof}[Proof of Theorem~\ref{t:root}]
+Apply the lemma with $H=G$, $X=N(o)$, $Z=V\setminus(X\cup\{o\})$ and $W=\varnothing$. The neighbours of a component $C$ of $G[Z]$ outside $C$ are in $X$, and there is at least one because $G$ is connected. All edges have an end in $X\cup Z$. So there are $3^{n-1}$ points in $L(G)$ with different sets $T(x)$. If $Z$ is independent, the components have one vertex and the hypothesis is trivial.
+\end{proof}
+
+\section{Two distinguished vertices}\label{s:pair}
+\begin{proof}[Proof of Theorem~\ref{t:pair}]
+We use the root $o$ and write $t=x_v$. We find $3^{n-2}$ faces in each of three disjoint sets:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\mathcal F_0$, faces that have a relative interior point with $t=0$;
+\item $\mathcal F_+$, faces contained in $\{t\ge0\}$ that have a relative interior point with $t>0$;
+\item $\mathcal F_-=\{-F:F\in\mathcal F_+\}$.
+\end{itemize}
+They are disjoint. If a linear function is nonnegative on a face and vanishes at a relative interior point, then it vanishes on the face. So no relative interior point of a face in $\mathcal F_+$ has $t=0$, and $\mathcal F_+$ is disjoint from $\mathcal F_0$. By symmetry $\mathcal F_-$ is disjoint from $\mathcal F_0$, and $\mathcal F_+$ and $\mathcal F_-$ are disjoint because of the sign of $t$.
+
+\emph{The section $t=0$.} The points of $L(G)$ with $t=0$ form the polytope $L(G')$, where $G'$ arises from $G$ by identifying $v$ with $o$ and removing loops and multiple edges. If $n=2$ this is a point. Otherwise $G'$ is connected, the neighbours of its root are $A\cup B\cup D$, and $Y$ is the set of the other vertices. So the hypothesis of Theorem~\ref{t:root} holds, and there are $3^{n-2}$ points of $L(G')$ with different sets of arcs in $G'$. The arcs in $G$ determine the arcs in $G'$. So the carriers of these points in $L(G)$ are different, and they belong to $\mathcal F_0$.
+
+\emph{Values at $v$ and $B$.} We choose $t$ and $x_b$ for $b\in B$ in $3^{|B|}$ ways. Let $t=1$ and $x_b\in\{0,\frac12,1\}$ for each $b$, with one exception: if $o$ and $v$ are not adjacent, replace the choice with all $x_b=\frac12$ by $t=2$ and $x_b=1$ for all $b$. In this case $B\ne\varnothing$, since otherwise $o$, $A$ and the components with neighbours in $A$ would not be connected to $v$. The edges between vertices in $\{o,v\}\cup B$ are satisfied. The arcs between these vertices determine the choice: at $t=1$ there is an arc $b\to o$ if and only if $x_b=1$, and an arc $v\to b$ if and only if $x_b=0$, while for $t=2$ every $b\in B$ has both arcs.
+
+Every point $x$ of $L(G)$ with these values at $v$ and $B$ has its carrier in $\{t\ge0\}$. If $o$ and $v$ are adjacent, there is an arc $v\to o$, and $t=1$ on the carrier. If not, then some $b\in B$ has an arc $b\to o$ or $v\to b$. In the first case $x_b=1$ on the carrier and $t\ge x_b-1=0$. In the second case $t=x_b+1\ge0$ on the carrier, since $x_b\ge-1$.
+
+\emph{The other vertices.} Write $Y=Y_A\cup Y_B\cup Y_D$, where $Y_A$ is the union of the components of $G[Y]$ with neighbours in $A$, and similarly for $B$ and $D$. Each component has a neighbour outside it, since $G$ is connected. Fix one of the choices for $t$ and $x_b$.
+
+Apply Lemma~\ref{l:main} to the vertices $o$, $X=A$, $Z=Y_A$ and $W=B$ with $w_b=x_b\in[0,1]$. It gives $3^{|A|+|Y_A|}$ assignments. Apply it again with $v$ in the role of the root, $X=D$, $Z=Y_D$ and $W=B$ to the reflected coordinates $x'_i=t-x_i$. Here $w_b=t-x_b$ is in $[0,1]$ too. This gives $3^{|D|+|Y_D|}$ assignments, and reflection only reverses the arcs. No edge joins $A\cup Y_A$ to $D\cup Y_D\cup\{v\}$ or $D\cup Y_D$ to $o$. So the two choices are independent and all edges at these vertices are satisfied.
+
+Finally let $C$ be a component of $G[Y_B]$. The values on its set of neighbours $B_C\subseteq B$ are in $[0,1]$, so the interval for $C$ has length $l\ge1$. Choose marks on $C$ in all $3^{|C|}$ ways and take the values given by the rules for $l\le1$ and $l>1$ in Section~\ref{s:intervals}. In that section, the edges inside $C$ and the recovery of the marks from the arcs used only $0<l\le2$. So this gives $3^{|Y_B|}$ assignments with different sets of arcs.
+
+Altogether we have $3^{|A|+|B|+|D|+|Y|}=3^{n-2}$ points of $L(G)$ with $t>0$. Their arcs determine first $t$ and the values on $B$, and then all other choices. So their carriers are different, and they belong to $\mathcal F_+$. Therefore $N(L(G))\ge3\cdot3^{n-2}$.
+\end{proof}
+
+\section{Signed circuits}\label{s:circuits}
+This section is independent of Sections~\ref{s:dense}--\ref{s:pair}. Let $P=-P$ be a $d$-polytope in $\R^d$, $d\ge1$. By a proper face we mean a face $C\ne P$, and here the empty face is included. Then $N(P)$ is also the number of proper faces. Let $r_C=\dim C+1$ and let $m_C$ be the number of facets of $C$, where $r_\varnothing=m_\varnothing=0$ and a vertex has $r_C=m_C=1$. Always $m_C\ge r_C$, with equality exactly for simplices.
+
+Suppose that the vertices of $P$ are $\pm u_i/\lambda_i$, $1\le i\le m$, with $\lambda_i>0$, where $u_1,\dots,u_m$ are pairwise nonparallel and are the columns of a totally unimodular matrix $U$. A circuit is a minimal linearly dependent set of columns. By Cramer's rule its linear relation can be written as $\sum_ic_iu_i=0$ with $c_i\in\{1,-1\}$ on the circuit. For each circuit and each choice of signs $\varepsilon_i$ such that the vertices $\varepsilon_iu_i/\lambda_i$ on the circuit lie in a common proper face, let the vector $(\varepsilon_ic_i)_i$, with zeros off the circuit, be a row of a matrix $D$. Since
+\begin{equation}\label{e:half}
+   \sum_i\varepsilon_ic_iu_i=\sum_ic_iu_i-2\sum_{\varepsilon_i=-1}c_iu_i=-2\sum_{\varepsilon_i=-1}c_iu_i ,
+\end{equation}
+the matrix $\frac12DU^{\mathsf T}$ is integral.
+
+\begin{theorem}\label{t:matrix}
+Let $e=\rank_{\FF}\bigl[D\mid\tfrac12DU^{\mathsf T}\bigr]-\rank_{\FF}D$. Then $0\le e\le\rank_{\R}D-\rank_{\FF}D$ and
+\begin{equation}\label{e:matrix}
+     N(P)\ \ge\ \Bigl(\frac23\Bigr)^e\,3^d+\sum_{C}\bigl(1-2^{\,r_C-m_C}\bigr),
+\end{equation}
+where $C$ runs over the proper faces. If $e=0$, in particular if $D$ has the same rank over $\R$ and over $\FF$, then $N(P)\ge3^d$, with equality only for linear images of the cross-polytope.
+\end{theorem}
+Every face that is not a simplex contributes at least $\frac12$ to the sum.
+
+\begin{corollary}\label{c:alt}
+Let $G$ be a connected graph with $n=d+1\ge2$ vertices and positive edge lengths $\ell$ such that no inequality of $L(G,\ell)$ is redundant. Suppose that for every point $x$ of $L(G,\ell)$ and every cycle of $G$ whose edges are all tight at $x$, the arcs of $T(x)$ along the cycle alternate in direction. Then $N(L(G,\ell))\ge3^d$, with equality exactly if $G$ is a tree.
+\end{corollary}
+For example, let $G$ be complete with lengths that satisfy all triangle inequalities strictly. Then $x_i-x_k=\ell_{ij}+\ell_{jk}>\ell_{ik}$ is impossible, so no two consecutive tight arcs have the same direction, and the corollary applies. For generic metrics the polar is simplicial, and \cite{gp} gives the exact face numbers. The metric need not be generic here. With unit lengths the condition is strong. It fails for every bipartite graph with a cycle: let $o$ be a vertex of a shortest cycle and let $x_i$ be the distance from $o$ to $i$. Then all edges are tight, and the arcs from a vertex of the cycle at distance two from $o$ to $o$ have the same direction.
+
+The four-cycle with unit lengths shows that $e$ cannot be omitted from \eqref{e:matrix}. Its symmetric edge polytope $P$ is a linear image of the $3$-cube, since the columns $u_1,\dots,u_4$ of a cyclically oriented four-cycle have the only relation $u_1+u_2+u_3+u_4=0$ and so do the four vertices of the cube with product of coordinates $1$. The rows of $D$ are, up to sign, $(1,1,-1,-1)$, $(1,-1,1,-1)$ and $(1,-1,-1,1)$. They have rank $3$ over $\R$ and rank $1$ over $\FF$, and $e=2$. The stronger inequality \eqref{e:split} below with $b=d$ fails for the cube, which has only $6$ facets.
+
+\subsection*{Splitting functionals}
+A triangulation $K$ of the boundary of $P$ is \emph{antipodal} if $K=-K$. There is one whose vertices are the vertices of $P$: order the antipodal pairs of vertices and take the pulling triangulation of each proper face. No proper face contains an antipodal pair, so this orders the vertices of each face, and the triangulations of the faces fit together.
+
+Let $\kk$ be a field of characteristic two. Suppose that each vertex $v$ of $P$ has a vector $p_v\in\kk^d$ with $p_{-v}=p_v$. For a proper face $C$ let $V_C$ be the span of the $p_v$, $v\in C$. Suppose that
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] the vectors $p_v$ are linearly independent on each simplex of $K$, and $\dim V_C=r_C$;
+\item[(b)] different facets of $C$ span different hyperplanes in $V_C$.
+\end{enumerate}
+A linear functional $f$ on $\kk^d$ \emph{splits} if there are $q_v\in\kk$ with $q_v+q_{-v}=f(p_v)$ for all vertices $v$, such that for each proper face $C$ some linear form on $V_C$ maps $p_v$ to $q_v$ for all vertices $v$ of $C$. The splitting functionals form a linear space.
+
+\begin{theorem}\label{t:split}
+If there are $b$ linearly independent splitting functionals, then for all real $s>0$
+\begin{equation}\label{e:split}
+   \sum_{C}s^{r_C}\Bigl(\frac{s}{1+s}\Bigr)^{m_C-r_C}\ \ge\ (1+s)^{d-b}(1+2s)^b .
+\end{equation}
+If $b=d$, then $N(P)\ge3^d$, with equality only for linear images of the cross-polytope.
+\end{theorem}
+
+The hypotheses survive an extension of the field, so we may assume that $\kk$ is infinite. Let $R$ be the face ring of $K$ over $\kk$, the polynomial ring in variables $x_v$ modulo the monomials whose support is not a simplex. The antipodal map $\tau$ acts on $R$. Put $\nu=1+\tau$ and
+\[
+      \theta_i=\sum_vp_{v,i}\,x_v\quad(1\le i\le d),\qquad S=\kk[\theta_1,\dots,\theta_d]\subseteq R .
+\]
+By restriction to a maximal simplex, $\theta_1,\dots,\theta_d$ are algebraically independent. We have $\tau\theta_i=\theta_i$ and $\nu^2=0$. No monomial of positive degree is fixed by $\tau$, so every invariant element of positive degree is $\nu h$ for some $h$ of the same degree.
+
+\begin{lemma}\label{l:koszul}
+There are homogeneous $u_I\in R$ of degree $|I|$, for $I\subseteq[d]=\{1,\dots,d\}$, with
+\begin{equation}\label{e:koszul}
+     u_\varnothing=1,\qquad \nu u_I=\sum_{i\in I}\theta_i\,u_{I\setminus\{i\}}\quad(I\ne\varnothing).
+\end{equation}
+Every family with these properties is linearly independent over $S$. Moreover, a family given for the subsets of a set $J\subseteq[d]$ can be extended to all subsets of $[d]$.
+\end{lemma}
+\begin{proof}
+Suppose $u_{I'}$ is known for all proper subsets $I'$ of $I\neq\varnothing$, and let $c_I$ be the right-hand side of \eqref{e:koszul}. Then $\nu c_I=0$: this is clear for $|I|=1$, and for $|I|\ge2$ every product $\theta_i\theta_ju_{I\setminus\{i,j\}}$ occurs twice in $\nu c_I=\sum_i\theta_ic_{I\setminus\{i\}}$. So $c_I=\nu u_I$ for some $u_I$ of degree $|I|$. This proves existence and the last statement.
+
+For independence we use facts proved in \cite[Sections 3 and 4]{sections}. The complex $K$ is a $(d-1)$-sphere with free involution $\tau$ and satisfies the hypotheses there. There is a $\kk$-linear map $\Lambda:R\to\kk[t_1,\dots,t_d]$ with
+\[
+      \Lambda(\theta_ih)=t_i\Lambda(h),\qquad\Lambda(\tau h)=\Lambda(h),
+\]
+which maps elements of degree $j$ to homogeneous polynomials of degree $j-d$, so to zero if $j<d$. It is the degree map of the fundamental cycle, as in Lee \cite[Theorem~11]{lee} and Adiprasito, Papadakis and Petrotou \cite[Lemma~2.3]{app}. And there is a family $(\bar u_I)$ with \eqref{e:koszul} and $\Lambda(\bar u_{[d]})=1$, which comes from a parity count of alternating flags, a form of Fan's theorem \cite{fan}.
+
+\emph{The value $\Lambda(u_{[d]})$ is the same for all families.} Let $w_I=u_I+\bar u_I$. Then $w_\varnothing=0$ and $\nu w_I=\sum_{i\in I}\theta_iw_{I\setminus\{i\}}$. We find homogeneous $g_I$ of degree $|I|$ with $g_\varnothing=0$ and
+\[
+     w_I=\nu g_I+\sum_{i\in I}\theta_i\,g_{I\setminus\{i\}} .
+\]
+If this holds for the proper subsets of $I\ne\varnothing$, let $\rho=w_I+\sum_{i\in I}\theta_ig_{I\setminus\{i\}}$. Then $\nu\rho=\sum_{i\in I}\theta_i(w_{I\setminus\{i\}}+\nu g_{I\setminus\{i\}})$ is a sum in which each $\theta_i\theta_jg_{I\setminus\{i,j\}}$ occurs twice, so $\nu\rho=0$ and $\rho=\nu g_I$ for some $g_I$. Now $\Lambda(\nu g_{[d]})=0$, and $\Lambda(\theta_ig_{[d]\setminus\{i\}})=t_i\Lambda(g_{[d]\setminus\{i\}})=0$ because the degree is $d-1$. So $\Lambda(w_{[d]})=0$ and $\Lambda(u_{[d]})=1$.
+
+\emph{The pairing.} In characteristic two $\nu(gh)=\nu(g)h+g\,\nu(h)+\nu(g)\nu(h)$. Let $|I|+|J|=d+1$ and apply $\Lambda$ to this identity for $g=u_I$, $h=u_J$. The left-hand side gives zero. The last term gives zero too, because by \eqref{e:koszul} it is a combination of products of two of the $\theta_i$ with elements of degree $d-1$. So
+\[
+   \sum_{i\in I}t_i\,\Lambda(u_{I\setminus\{i\}}u_J)=\sum_{i\in J}t_i\,\Lambda(u_Iu_{J\setminus\{i\}}),
+\]
+where all values of $\Lambda$ are in $\kk$. Compare the coefficients of $t_i$. If $|I'|+|J|=d$ and some $i$ is in neither $I'$ nor $J$, then $I=I'\cup\{i\}$ gives $\Lambda(u_{I'}u_J)=0$. If $I'$ and $J$ are complementary and $i\in J$, then $I=I'\cup\{i\}$ gives $\Lambda(u_{I'}u_J)=\Lambda(u_{I'\cup\{i\}}u_{J\setminus\{i\}})$, and by repetition this is $\Lambda(u_{[d]})=1$. If $|I'|+|J|<d$, then $\Lambda(u_{I'}u_J)=0$. So the matrix $(\Lambda(u_Iu_J))_{I,J}$, with rows ordered by increasing $|I|$ and columns by decreasing $|J|$, is block triangular with permutation matrices on the diagonal. It is invertible over $\kk[t_1,\dots,t_d]$. If $\sum_Ih_I(\theta)u_I=0$, then $\sum_Ih_I(t)\Lambda(u_Iu_J)=0$ for all $J$, and hence all $h_I$ vanish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:split}]
+Let $R_0\subseteq R$ be the set of all $g$ with the following property. For each proper face $C$ there is a polynomial $g_C$ on $V_C$ such that for each simplex $F\subseteq C$ of $K$ the image of $g$ in $\kk[x_v:v\in F]$, obtained by setting the other variables to zero, is $g_C\bigl(\sum_{v\in F}x_vp_v\bigr)$. It is unique, since a simplex of $K$ in $C$ with $r_C$ vertices spans $V_C$. Clearly $R_0$ is a graded subring that contains $S$. We claim that
+\begin{equation}\label{e:hilb}
+   \frac{(1+t)^b}{(1-t)^d}\ \le\ \Hilb(R_0;t)\ \le\ \sum_C\frac{t^{m_C}}{(1-t)^{r_C}} ,
+\end{equation}
+where $\Hilb(R_0;t)=\sum_j\dim(R_0)_jt^j$ and both inequalities hold for each coefficient.
+
+\emph{Upper bound.} Order the proper faces such that $r_C$ does not decrease, and let $R_C\subseteq R_0$ be the set of all $g$ with $g_{C'}=0$ for all faces $C'$ before $C$. If $g\in R_C$, then $g_C$ vanishes on $V_{C'}$ for each facet $C'$ of $C$, because the restriction of $g_C$ to $V_{C'}$ is $g_{C'}$. By (b) it is divisible by $m_C$ pairwise nonproportional linear forms. So the image of $R_C$ under $g\mapsto g_C$ has a Hilbert series of at most $t^{m_C}/(1-t)^{r_C}$. If all $g_C$ vanish, then $g=0$, because each simplex of $K$ lies in a proper face. Adding the dimensions proves the bound.
+
+\emph{Lower bound.} After a linear change of coordinates in $\kk^d$ the first $b$ coordinate functionals split. Let $q^{(i)}_v$ be the values for the $i$th one and put
+\[
+    a_i=\sum_vq^{(i)}_v\,x_v,\qquad b_i=\tau a_i=\sum_vq^{(i)}_{-v}\,x_v\qquad(1\le i\le b).
+\]
+Then $a_i+b_i=\theta_i$. The definition of splitting says that $a_i\in R_0$, and so $b_i=a_i+\theta_i\in R_0$. For $I=\{i_1<\dots<i_j\}\subseteq[b]$ let
+\[
+           u_I=a_{i_1}b_{i_2}a_{i_3}b_{i_4}\cdots
+\]
+be the product of $j$ factors in which the letters alternate. Then $u_I\in R_0$, and we claim that \eqref{e:koszul} holds. Here $\tau u_I=b_{i_1}a_{i_2}b_{i_3}\cdots$. Let $\pi_0=\tau u_I$, $\pi_j=u_I$, and for $0<k<j$ let $\pi_k$ be the product in which the letters at the positions $1,\dots,k$ alternate beginning with $a$, position $k+1$ has the same letter as position $k$, and the letters alternate again from there on. In $\theta_{i_k}u_{I\setminus\{i_k\}}=(a_{i_k}+b_{i_k})u_{I\setminus\{i_k\}}$ the letter at position $k$ can be the one that continues the alternation from the left, which gives $\pi_k$, or the other one, which gives $\pi_{k-1}$. So the sum over $k$ is $\sum_{k=1}^j(\pi_k+\pi_{k-1})=\pi_0+\pi_j=\nu u_I$.
+
+By Lemma~\ref{l:koszul} this family extends to all subsets of $[d]$ and is linearly independent over $S$. The $2^b$ elements $u_I$ with $I\subseteq[b]$ generate a free $S$-submodule of $R_0$, whose Hilbert series is the left-hand side of \eqref{e:hilb}.
+
+\emph{Conclusion.} Put $t=s/(1+s)$. Then $1-t=1/(1+s)$, and \eqref{e:hilb} becomes \eqref{e:split}. For $b=d$ and $s=1$ the right-hand side is $3^d$ and every summand on the left is at most $1$, so $N(P)\ge3^d$. If $N(P)=3^d$, then both ends of \eqref{e:hilb} have the same value at $t=\frac12$, so all coefficients agree. The coefficient of $t$ is $2d$ on the left. On the right it is the number of vertices of $P$, since only a vertex has $m_C=1$. So $P$ has $d$ antipodal pairs of vertices, which span $\R^d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:matrix}]
+Let $p_v\in\FF^d$ for $v=\pm u_i/\lambda_i$ be the reduction $\bar u_i$ of $u_i$. Since $U$ is totally unimodular, every set of columns has the same rank over $\R$ and over $\FF$. A proper face $C$ lies in a hyperplane that avoids the origin, so its vertices have linear rank $r_C$, and the vertices of a simplex of $K$ are linearly independent. The vertices of two different facets of $C$ together have rank $r_C$, so the facets span different hyperplanes, also over $\FF$. This proves (a) and (b).
+
+Let $f$ be a linear functional on $\FF^d$. To split it we need $q_i\in\FF$, the values at $u_i/\lambda_i$. Then the value at $-u_i/\lambda_i$ is $q_i+f(\bar u_i)$. A linear form on $V_C$ with the given values exists if and only if the values satisfy all linear relations between the vectors $p_v$, $v\in C$. These are spanned by the relations of the circuits, and the circuits and their relations over $\FF$ are the reductions of those over $\R$. For a circuit with signs $\varepsilon$ in $C$ the condition is
+\[
+    \sum_ic_iq_i+\sum_{\varepsilon_i=-1}c_i\,f(\bar u_i)=0 .
+\]
+By \eqref{e:half}, these conditions for all rows of $D$ are the system $Dq=\bigl(\frac12DU^{\mathsf T}\bigr)f$ over $\FF$, where $f$ is a column vector. The set of all $f$ for which it can be solved is the kernel of the map $f\mapsto\frac12DU^{\mathsf T}f$ into the cokernel of $D$. The rank of this map is $e$. So there are $d-e$ independent splitting functionals over $\FF$, and Theorem~\ref{t:split} applies with $b=d-e$. For $s=1$ it says $\sum_C2^{r_C-m_C}\ge2^e3^{d-e}$. Since there are $N(P)$ proper faces, this is \eqref{e:matrix}.
+
+The columns of $\frac12DU^{\mathsf T}$ are in the real column space of $D$, and the rank of an integral matrix does not increase under reduction. So $\rank_{\FF}[D\mid\frac12DU^{\mathsf T}]\le\rank_\R D$, which gives $e\le\rank_\R D-\rank_{\FF}D$. The case of equality for $e=0$ is in Theorem~\ref{t:split}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:alt}]
+The polar $P$ of $L(G,\ell)$ has the vertices $\pm(e_i-e_j)/\ell_{ij}$, $ij\in E$, because no inequality is redundant. The vectors $e_i-e_j$, with the coordinate of $o$ omitted, are the columns of a totally unimodular matrix. So (a) and (b) hold for $p_{ij}=e_i+e_j$ in the space $V_0\subset\FF^V$ of vectors with coordinate sum zero, which has dimension $d$. For the arc $i\to j$ put
+\[
+       q_{i\to j}=e_i+e_o\in V_0 .
+\]
+Then $q_{i\to j}+q_{j\to i}=p_{ij}$. The vertices of a proper face of $P$ belong to arcs in $T(x)$ for a common point $x$ of $L(G,\ell)$. The relations between their vectors $p_{ij}$ are spanned by the sums over cycles of tight edges. In such a cycle the arcs alternate, so its length is even and each vertex of the cycle at which arcs start is the start of exactly two. So the sum of the vectors $q_{i\to j}$ over the cycle is zero. Hence for every functional $f$ on $V_0$ the values $f(q_{i\to j})$ show that $f$ splits. Theorem~\ref{t:split} with $b=d$ gives the bound. In the case of equality $P$ is a linear image of a cross-polytope, so $G$ has $d=n-1$ edges and is a tree. Conversely, if $G$ is a tree, the differences along the edges are independent coordinates, and $L(G,\ell)$ is a linear image of a cube.
+\end{proof}
+
+\section{Computer checks}\label{s:checks}
+\emph{Lean.} The two consequences of Theorem~\ref{t:dense} for \eqref{e:kalai} are proved in Lean~4 with Mathlib, in the following form. For a finite graph with vertex set $V$ and a vertex $o$, if $\sum_v2^{\deg v}3^{|V|-1-\deg v}\le3^{|V|-1}$, or if all degrees are at least $k$ and $|V|\,2^k\le3^k$, then there is an injective map from a set with $3^{|V|-1}$ elements to the set of nonempty convex extreme subsets of $L(G)$. For a polytope these subsets are its nonempty faces. This last fact, and that $L(G)$ is a polytope of dimension $|V|-1$ if $G$ is connected, are not part of the Lean proof. Nothing else in this paper has been checked in Lean.
+
+\emph{Programs.} The proofs do not depend on a computation. Two programs test the statements in exact arithmetic. The first takes all $142$ connected graphs with two to six vertices. It computes the true set of faces from the vertices of $L(G)$, and checks the hypotheses of the theorems for every choice of $o$ and $v$. Whenever they hold, it runs the constructions of Sections~\ref{s:dense}--\ref{s:pair} for all labels and marks, and checks that all points are feasible, that their sets of arcs are different and belong to true faces, and that there are $3^{n-1}$ of them. It also checks inequality \eqref{e:split} with $b=d-e$ for several $s$, inequality \eqref{e:matrix}, and Corollary~\ref{c:alt}. Further tests concern random edge lengths, matrices as in Proposition~\ref{p:rows}, random graphs with seven and eight vertices, and the complement of the nine-cycle. Two controls show that the constructions do break down if the hypotheses on the components or on the edges between $A$ and $D$ are ignored. The second program counts the faces of $L(G)$ for all connected graphs with at most seven vertices by a different method, from systems of differences, and tests the hypotheses with separate code. The two programs agree. The programs, their output and the Lean files are at \url{https://github.com/macklpgr/lipschitz-polytopes}.
+
+\section*{Contributions and use of AI}
+The mathematics was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, in Codex, found the theorems and their proofs and wrote the first drafts. Claude Opus 5.6 merged the drafts, checked the proofs again line by line, added missing steps, simplified the choice of the polynomials in Section~\ref{s:circuits} and wrote the programs. No person has checked the proofs, and the paper has not been peer reviewed. Section~\ref{s:circuits} uses results of the preprint \cite{sections}, which was made in the same way and has not been refereed either.
+
+\begin{thebibliography}{99}\raggedright\small\setlength{\itemsep}{1pt plus 1pt}
+\bibitem{app} K.~Adiprasito, S.~A.~Papadakis and V.~Petrotou, \emph{Anisotropy, biased pairings, and the Lefschetz property for pseudomanifolds and cycles}, preprint, \arx{2101.07245v3}.
+\bibitem{cdk} T.~Chen, R.~Davis and E.~Korchevskaia, \emph{Facets and facet subgraphs of symmetric edge polytopes}, preprint, \arx{2107.12315v2}.
+\bibitem{dlf} J.~A.~De Loera, E.~Fang, S.~Guo, J.~Lu, S.~Morales, Y.~Yao and H.~Zheng, \emph{A short certified proof of Kalai's $3^d$ conjecture in dimension five}, preprint, \arx{2612.32282v1}.
+\bibitem{dh} E.~Delucchi and L.~Hoessly, \emph{Fundamental polytopes of metric trees via parallel connections of matroids}, European J. Combin. (2020), \arx{1612.05534v4}.
+\bibitem{fan} K.~Fan, \emph{A generalization of Tucker's combinatorial lemma with topological applications}, Ann. of Math. \textbf{56} (1952), 431--437, \dto{10.2307/1969651}.
+\bibitem{gp} J.~Gordon and F.~Petrov, \emph{Combinatorics of the Lipschitz polytope}, preprint, \arx{1608.06848}.
+\bibitem{sections} M.~Grenfell, \emph{Faces of central sections of simplicial polytopes}, preprint, 28 December 2026, \hexa{2612.10275}.
+\bibitem{hansen} M.~Grenfell, \emph{Kalai's $3^d$ conjecture for Hansen polytopes}, preprint, 28 December 2026, \hexa{2612.10266}.
+\bibitem{hjm} A.~Higashitani, K.~Jochemko and M.~Micha\l ek, \emph{Arithmetic aspects of symmetric edge polytopes}, Mathematika \textbf{65} (2019), 763--784, \arx{1807.07678}.
+\bibitem{kalai} G.~Kalai, \emph{The number of faces of centrally-symmetric polytopes}, Graphs Combin. \textbf{5} (1989), 389--391, \dto{10.1007/BF01788696}.
+\bibitem{kitamura} K.~Kitamura, \emph{Lean proof of Kalai's $3^d$ conjecture in dimension five}, manuscript and Lean formalization, October 2026, \url{https://github.com/KitaKen1/kalai-three-pow-five}.
+\bibitem{lee} C.~W.~Lee, \emph{P.L.-spheres, convex polytopes, and stress}, Discrete Comput. Geom. \textbf{15} (1996), 389--421, \dto{10.1007/BF02711516}.
+\bibitem{mmo} A.~Mori, K.~Mori and H.~Ohsugi, \emph{Extremal facet counts for symmetric edge polytopes}, preprint, \arx{2612.21463v1}.
+\bibitem{sw} R.~Sanyal and M.~Winter, \emph{Kalai's $3^d$ conjecture for unconditional and locally anti-blocking polytopes}, Proc. Amer. Math. Soc. \textbf{153} (2025), 279--290, \arx{2308.02909v3}.
+\bibitem{swz} R.~Sanyal, A.~Werner and G.~M.~Ziegler, \emph{On Kalai's conjectures concerning centrally symmetric polytopes}, Discrete Comput. Geom. \textbf{41} (2009), 183--198, \arx{0708.3661}.
+\bibitem{stanley} R.~P.~Stanley, \emph{On the number of faces of centrally-symmetric simplicial polytopes}, Graphs Combin. \textbf{3} (1987), 55--66, \dto{10.1007/BF01788529}.
+\end{thebibliography}
+\end{document}

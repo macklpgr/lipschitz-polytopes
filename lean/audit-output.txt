@@ -1,0 +1,20 @@
+Fresh build of this folder, 28 December 2026, Lean 4.37.1: lake build completed successfully (2773 jobs).
+lake env leanchecker Dense: exit 0.
+
+Audit.lean:3:0: def Ternary.body : {V : Type} → (V → Finset V) → V → Set (V → ℝ) :=
+fun {V} N o => {x | x o = 0 ∧ ∀ (i j : V), j ∈ N i → |x i - x j| ≤ 1}
+Audit.lean:4:0: @[reducible] def Ternary.Faces : {V : Type} → (V → Finset V) → V → Type :=
+fun {V} N o => { S // IsExtreme ℝ (Ternary.body N o) S ∧ Convex ℝ S ∧ S.Nonempty }
+Audit.lean:5:0: @Ternary.dense_graph : ∀ {V : Type} (N : V → Finset V) (o : V) [inst : Fintype V],
+  (∀ (i j : V), j ∈ N i → i ∈ N j) →
+    (∀ (i : V), i ∉ N i) →
+      ∑ i, 2 ^ (N i).card * 3 ^ (Fintype.card V - 1 - (N i).card) ≤ 3 ^ (Fintype.card V - 1) →
+        Nonempty (Fin (3 ^ (Fintype.card V - 1)) ↪ Ternary.Faces N o)
+Audit.lean:6:0: @Ternary.dense_min_degree : ∀ {V : Type} (N : V → Finset V) (o : V) [inst : Fintype V],
+  (∀ (i j : V), j ∈ N i → i ∈ N j) →
+    (∀ (i : V), i ∉ N i) →
+      ∀ (k : ℕ),
+        (∀ (i : V), k ≤ (N i).card) →
+          Fintype.card V * 2 ^ k ≤ 3 ^ k → Nonempty (Fin (3 ^ (Fintype.card V - 1)) ↪ Ternary.Faces N o)
+Audit.lean:7:0: 'Ternary.dense_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.lean:8:0: 'Ternary.dense_min_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
