@@ -1,5 +1,7 @@
 # Faces of graph Lipschitz polytopes
 
+[Hexagon 2612.10442](https://hexagonmath.org/2612.10442) · [interactive page](https://onlytheorems.com/paper/lipschitz-polytopes)
+
 Take a connected graph with n vertices and choose one of them as the root. Look at all real functions on the vertices that are zero at the root and change by at most one along each edge. They form a centrally symmetric polytope of dimension n − 1. Kalai conjectured in 1989 that a centrally symmetric polytope of dimension d has at least 3ᵈ nonempty faces, counting the polytope itself. For these polytopes that means 3ⁿ⁻¹.
 
 The conjecture is open, also for the polytopes of arbitrary graphs. This paper proves it for three classes of graphs:
